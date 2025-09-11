@@ -72,5 +72,3 @@ Docker • Postman • VS Code • PhpStorm • WebStorm • GoLand
 * E‑posta: [veysel.tulu20@gmail.com](mailto:veysel.tulu20@gmail.com)
 
 ---
-
-> Not: "İstatistikler" bölümü isteğiniz üzerine kaldırıldı.
