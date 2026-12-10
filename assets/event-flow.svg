@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Event-driven akış: İstemci, Laravel API, veritabanı ve outbox, relay, Kafka/RabbitMQ, tüketici; hata olursa retry ve DLQ">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#151a35"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#4b5694"/>
+    </marker>
+    <style>
+      .s{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+      .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .box{fill:#0f1630;stroke:#2f3a6e;stroke-width:1.5}
+      .ttl{font-size:16px;font-weight:700;fill:#e6e9ff}
+      .sub{font-size:12px;fill:#8b93b8}
+      .ln{fill:none;stroke:#4b5694;stroke-width:2;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+      .ln.err{stroke:#ff6b81;stroke-opacity:.7}
+      @keyframes dash{to{stroke-dashoffset:-24}}
+      .pulse{animation:pulse 2.4s ease-in-out infinite}
+      @keyframes pulse{50%{stroke-opacity:.25}}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+    </style>
+  </defs>
+
+  <rect width="1200" height="380" rx="18" fill="url(#bg)"/>
+  <text class="s" x="40" y="46" font-size="20" font-weight="800" fill="#e6e9ff">Nasıl çalışıyorum: güvenilir, event‑driven akış</text>
+  <text class="s" x="40" y="70" font-size="13" fill="#8b93b8">Transactional outbox → broker → idempotent tüketici · hata olursa üstel retry, sonra DLQ</text>
+
+  <!-- connectors -->
+  <path id="p1" class="ln" d="M180 190H250" marker-end="url(#arr)"/>
+  <path id="p2" class="ln" d="M420 190H490" marker-end="url(#arr)"/>
+  <path id="p3" class="ln" d="M660 190H730" marker-end="url(#arr)"/>
+  <path id="p4" class="ln" d="M900 190H970" marker-end="url(#arr)"/>
+  <path id="p5" class="ln err" d="M1055 232V300H905" marker-end="url(#arr)"/>
+  <path id="p6" class="ln err" d="M1090 148C1090 96 1140 96 1140 146" marker-end="url(#arr)"/>
+
+  <!-- nodes -->
+  <g>
+    <rect class="box" x="40" y="148" width="140" height="84" rx="12"/>
+    <text class="s ttl" x="110" y="184" text-anchor="middle">İstemci</text>
+    <text class="s sub" x="110" y="206" text-anchor="middle">Next.js · RN</text>
+  </g>
+  <g>
+    <rect class="box" x="250" y="148" width="170" height="84" rx="12"/>
+    <rect class="pulse" x="250" y="148" width="170" height="84" rx="12" fill="none" stroke="#ff2d20" stroke-width="2"/>
+    <text class="s ttl" x="335" y="184" text-anchor="middle">Laravel API</text>
+    <text class="s sub" x="335" y="206" text-anchor="middle">RBAC · rate limit</text>
+  </g>
+  <g>
+    <rect class="box" x="490" y="148" width="170" height="84" rx="12"/>
+    <text class="s ttl" x="575" y="184" text-anchor="middle">DB + Outbox</text>
+    <text class="s sub" x="575" y="206" text-anchor="middle">tek transaction</text>
+  </g>
+  <g>
+    <rect class="box" x="730" y="148" width="170" height="84" rx="12"/>
+    <rect class="pulse" x="730" y="148" width="170" height="84" rx="12" fill="none" stroke="#7aa2ff" stroke-width="2"/>
+    <text class="s ttl" x="815" y="184" text-anchor="middle">Kafka / RabbitMQ</text>
+    <text class="s sub" x="815" y="206" text-anchor="middle">relay ile yayın</text>
+  </g>
+  <g>
+    <rect class="box" x="970" y="148" width="190" height="84" rx="12"/>
+    <text class="s ttl" x="1065" y="184" text-anchor="middle">Tüketici</text>
+    <text class="s sub" x="1065" y="206" text-anchor="middle">idempotent handler</text>
+  </g>
+  <g>
+    <rect x="745" y="272" width="160" height="56" rx="12" fill="#2a1020" stroke="#ff6b81" stroke-opacity=".7" stroke-width="1.5"/>
+    <text class="s" x="825" y="298" text-anchor="middle" font-size="15" font-weight="700" fill="#ffc2cc">DLQ</text>
+    <text class="s" x="825" y="316" text-anchor="middle" font-size="11.5" fill="#d38a98">inceleme · yeniden oynat</text>
+  </g>
+  <text class="m" x="1115" y="92" text-anchor="middle" font-size="11" fill="#ff9aa9">retry ×3</text>
+
+  <!-- moving packets -->
+  <g filter="url(#glow)">
+    <circle r="6" fill="#7ee787"><animateMotion dur="1s" begin="0s;e.end+0.6s" id="a" fill="freeze"><mpath href="#p1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1s" begin="0s;e.end+0.6s"/></circle>
+    <circle r="6" fill="#7ee787" opacity="0"><animateMotion dur="1s" begin="a.end" id="b" fill="freeze"><mpath href="#p2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1s" begin="a.end"/></circle>
+    <circle r="6" fill="#7aa2ff" opacity="0"><animateMotion dur="1s" begin="b.end" id="c" fill="freeze"><mpath href="#p3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1s" begin="b.end"/></circle>
+    <circle r="6" fill="#7aa2ff" opacity="0"><animateMotion dur="1s" begin="c.end" id="d" fill="freeze"><mpath href="#p4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1s" begin="c.end"/></circle>
+    <circle r="6" fill="#ff6b81" opacity="0"><animateMotion dur="1.3s" begin="d.end" id="r" fill="freeze"><mpath href="#p6"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.3s" begin="d.end"/></circle>
+    <circle r="6" fill="#ff6b81" opacity="0"><animateMotion dur="1.4s" begin="r.end" id="e" fill="freeze"><mpath href="#p5"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="1.4s" begin="r.end"/></circle>
+  </g>
+
+  <!-- legend -->
+  <g class="s" font-size="12" fill="#8b93b8">
+    <circle cx="48" cy="300" r="5" fill="#7ee787"/><text x="60" y="304">istek + kayıt</text>
+    <circle cx="160" cy="300" r="5" fill="#7aa2ff"/><text x="172" y="304">event yayını</text>
+    <circle cx="272" cy="300" r="5" fill="#ff6b81"/><text x="284" y="304">hata yolu (retry → DLQ)</text>
+  </g>
+</svg>
