@@ -65,7 +65,7 @@
     <g transform="translate(70 0)">
       <text class="t fade d1" x="0" y="92" font-size="16" fill="#8b93b8">&lt;hello world="İstanbul" /&gt;</text>
       <text class="s fade d2" x="0" y="158" font-size="64" font-weight="800" fill="url(#name)" letter-spacing="-1">Veysel Tülü</text>
-      <text class="s fade d3" x="2" y="200" font-size="22" font-weight="600" fill="#d7dcf5">Full‑stack developer · PHP‑first · Rust meraklısı</text>
+      <text class="s fade d3" x="2" y="200" font-size="22" font-weight="600" fill="#d7dcf5">Full‑stack developer · PHP‑first · Rust</text>
       <g class="fade d4">
         <rect x="0" y="232" width="470" height="44" rx="10" fill="#0a0f1f" stroke="#2a3360"/>
         <text class="t" x="18" y="260" font-size="16" fill="#7ee787">$</text>
