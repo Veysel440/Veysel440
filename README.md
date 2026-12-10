@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="mailto:veysel.tulu20@gmail.com"><img src="https://img.shields.io/badge/E--posta-yaz-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="E-posta"/></a>
-  <a href="https://www.instagram.com/kodgunlugu/"><img src="https://img.shields.io/badge/Instagram-@kodgunlugu-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+  <a href="https://www.linkedin.com/in/veysel-t%C3%BCl%C3%BC-8b7284235/"><img src="https://img.shields.io/badge/LinkedIn-Veysel%20T%C3%BCl%C3%BC-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <img src="https://img.shields.io/badge/Konum-İstanbul-7AA2FF?style=for-the-badge&logo=googlemaps&logoColor=white" alt="İstanbul"/>
   <img src="https://img.shields.io/badge/Durum-Freelance%20·%20Açık-28C840?style=for-the-badge" alt="Projelere açık"/>
 </p>
@@ -251,7 +251,7 @@ Go ile yazılmış gerçek zamanlı sohbet backend'i: Hub ile WebSocket fan‑ou
   Bir projen mi var, ya da sadece merhaba mı demek istiyorsun? Yaz, konuşalım. 👋
   <br/><br/>
   <a href="mailto:veysel.tulu20@gmail.com"><img src="https://img.shields.io/badge/veysel.tulu20@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="E-posta"/></a>
-  <a href="https://www.instagram.com/kodgunlugu/"><img src="https://img.shields.io/badge/@kodgunlugu-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+  <a href="https://www.linkedin.com/in/veysel-t%C3%BCl%C3%BC-8b7284235/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="https://github.com/Veysel440"><img src="https://img.shields.io/badge/GitHub-Veysel440-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
 </p>
 
